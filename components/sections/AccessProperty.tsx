@@ -113,15 +113,15 @@ export function AccessProperty() {
         {/* ── Image + copy block ── */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[1.15fr_1fr] md:items-start">
 
-          {/* Large left image — Bali temple */}
+          {/* Large left image — Karachi Clifton skyline */}
           <motion.div
             variants={mkVariants(0.05)} initial="hidden" whileInView="show" viewport={VP}
             className="relative overflow-hidden rounded-2xl"
             style={{ aspectRatio: "4/3" }}
           >
             <Image
-              src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85"
-              alt="Bali temple reflection"
+              src="https://images.unsplash.com/photo-1582718289011-4f4df31e2b96?auto=format&fit=crop&w=1200&q=85"
+              alt="Karachi Clifton skyline buildings"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 55vw"
@@ -132,21 +132,21 @@ export function AccessProperty() {
           <div className="flex flex-col gap-4">
             {/* Two stacked small images */}
             <motion.div variants={mkVariants(0.1)} initial="hidden" whileInView="show" viewport={VP} className="grid grid-cols-2 gap-4">
-              {/* Woman sitting */}
+              {/* Karachi tall building */}
               <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: "3/4" }}>
                 <Image
-                  src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=600&q=80"
-                  alt="Investor relaxing"
+                  src="https://images.unsplash.com/photo-1577378176433-3668f94d9235?auto=format&fit=crop&w=600&q=80"
+                  alt="Karachi tall building"
                   fill
                   className="object-cover object-top"
                   sizes="25vw"
                 />
               </div>
-              {/* Architecture / columns */}
+              {/* Modern Pakistan high rise */}
               <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: "3/4" }}>
                 <Image
-                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
-                  alt="Luxury property architecture"
+                  src="https://images.unsplash.com/photo-1696264940490-ff9e371c324c?auto=format&fit=crop&w=600&q=80"
+                  alt="Modern Karachi high-rise building"
                   fill
                   className="object-cover"
                   sizes="25vw"

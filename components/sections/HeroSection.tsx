@@ -44,7 +44,7 @@ export function HeroSection() {
     <section
       ref={ref}
       className="relative h-screen min-h-[600px] overflow-hidden"
-      aria-label="Hero — Invest Internationally Today"
+      aria-label="Hero — Warsi Jee Construction Company"
     >
       {/* ── Dubai skyline background ── */}
       <motion.div style={{ y: bgY }} className="absolute inset-0 scale-[1.12]">
@@ -70,7 +70,7 @@ export function HeroSection() {
       >
         {/* Giant heading */}
         <div className="select-none">
-          {["INVEST", "INTERNATIONALLY", "TODAY"].map((word, i) => (
+          {["WARSI JEE", "CONSTRUCTION", "COMPANY"].map((word, i) => (
             <motion.div
               key={word}
               initial={{ opacity: 0, y: 50 }}
