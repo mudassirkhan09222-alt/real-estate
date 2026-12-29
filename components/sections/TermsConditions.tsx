@@ -35,7 +35,7 @@ const TERMS = [
 
 const LEGAL_DOCS = [
   "Sale / Purchase & Rent Agreement",
-  "Transfer of Property Deeds (Sale / Gifted)",
+  "Transfer of Property Sale Deeds",
   "Attestation of Documents Verification",
   "Affidavite",
   "CTC / Search Certificate",
