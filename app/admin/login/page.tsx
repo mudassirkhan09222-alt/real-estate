@@ -29,7 +29,7 @@ export default function AdminLogin() {
             <Image src="/Real 2.png" alt="Warsi" width={82} height={92} style={{ objectFit: "contain" }} />
           </div>
           <h1 style={{ color: "#0f172a", fontSize: 22, fontWeight: 700, margin: "0 0 4px" }}>Welcome back</h1>
-          <p style={{ color: "#64748b", fontSize: 14, margin: 0 }}>Sign in to Warsi Real Estate CMS</p>
+          <p style={{ color: "#64748b", fontSize: 14, margin: 0 }}>Sign in to Warsi Jee</p>
         </div>
 
         {/* Form card */}

@@ -57,9 +57,6 @@ async function PropertyDetail({ params }: { params: Promise<{ id: string }> }) {
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em]" style={{ color: "#7A6652" }}>
-                {property.type} · {property.location}
-              </p>
               <h1 style={{ fontFamily: "var(--font-heading), 'Lora', Georgia, serif", fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3rem)", color: "#1C1208", marginTop: "0.5rem", lineHeight: 1.1 }}>{property.title}</h1>
               <p className="mt-2 inline-flex items-center gap-1.5 text-[#7A6652]">
                 <MapPin size={15} style={{ color: "#C8A96E" }} /> {property.location}

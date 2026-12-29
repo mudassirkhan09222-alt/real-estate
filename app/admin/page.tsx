@@ -79,7 +79,7 @@ export default function AdminOverview() {
         Dashboard Overview
       </h1>
       <p style={{ color: "#64748b", fontSize: 14, margin: "0 0 28px" }}>
-        Manage properties and listings for the Warsi Real Estate website.
+        Manage properties and listings for Warsi Jee.
       </p>
 
       {/* Stat cards */}

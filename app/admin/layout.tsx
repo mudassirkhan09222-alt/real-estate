@@ -51,7 +51,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </div>
           {!collapsed && (
             <span style={{ color: "#fff", fontWeight: 700, fontSize: 15, whiteSpace: "nowrap", letterSpacing: "0.01em" }}>
-              Warsi CMS
+              Warsi Jee
             </span>
           )}
           <button
@@ -120,7 +120,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <div style={{ position: "relative", width: 36, height: 36 }}>
               <Image src="/Real 2.png" alt="Logo" fill style={{ objectFit: "contain" }} sizes="36px" />
             </div>
-            <span style={{ fontWeight: 700, fontSize: 14, color: "#1e293b" }}>Warsi CMS</span>
+            <span style={{ fontWeight: 700, fontSize: 14, color: "#1e293b" }}>Warsi Jee</span>
           </div>
 
           {/* Desktop: signed in label */}

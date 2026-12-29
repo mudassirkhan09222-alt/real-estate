@@ -21,11 +21,12 @@ export function formatPrice(amount: number, currency = "USD"): string {
   }).format(amount);
 }
 
-/** Compact price for hero/stat contexts, e.g. "$1.2M", "$18.5K". */
+/** Compact price for hero/stat contexts, e.g. "PKR 1.2 M", "PKR 18.5 K". */
 export function formatCompactPrice(amount: number, currency = "USD"): string {
   const symbol = (0).toLocaleString("en-US", { style: "currency", currency, maximumFractionDigits: 0 }).replace(/\d/g, "").trim();
-  if (amount >= 1_000_000) return `${symbol}${(amount / 1_000_000).toFixed(amount % 1_000_000 === 0 ? 0 : 1)}M`;
-  if (amount >= 1_000) return `${symbol}${(amount / 1_000).toFixed(amount % 1_000 === 0 ? 0 : 1)}K`;
+  if (amount >= 10_000_000)  return `${symbol} ${(amount / 10_000_000).toFixed(amount % 10_000_000 === 0 ? 0 : 1)} Cr`;
+  if (amount >= 100_000)     return `${symbol} ${(amount / 100_000).toFixed(amount % 100_000 === 0 ? 0 : 1)} Lac`;
+  if (amount >= 1_000)       return `${symbol} ${(amount / 1_000).toFixed(amount % 1_000 === 0 ? 0 : 1)}K`;
   return formatPrice(amount, currency);
 }
 
