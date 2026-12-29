@@ -26,7 +26,7 @@ async function getInitial() {
       })
     );
     return { items, total, page: 1, pageSize: 12, hasMore: total > 12 };
-  } catch (_e) {
+  } catch {
     return { items: [], total: 0, page: 1, pageSize: 12, hasMore: false };
   }
 }

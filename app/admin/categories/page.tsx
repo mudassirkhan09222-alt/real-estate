@@ -9,11 +9,19 @@ export default function CategoriesPage() {
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState("");
 
-  async function load() {
+  useEffect(() => {
+    let active = true;
+    fetch("/api/categories")
+      .then(r => r.json())
+      .then(d => { if (active) setCats(Array.isArray(d) ? d : []); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
+
+  async function reload() {
     const d = await fetch("/api/categories").then(r => r.json());
     setCats(Array.isArray(d) ? d : []);
   }
-  useEffect(() => { load(); }, []);
 
   async function add(e: FormEvent) {
     e.preventDefault();
@@ -22,14 +30,14 @@ export default function CategoriesPage() {
     const r = await fetch("/api/categories", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: newName.trim() }) });
     const d = await r.json();
     if (!r.ok) setError(d.error ?? "Failed");
-    else { setNewName(""); load(); }
+    else { setNewName(""); reload(); }
     setLoading(false);
   }
 
   async function del(id: string, name: string) {
     if (!confirm(`Delete "${name}"?`)) return;
     await fetch("/api/categories", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }) });
-    load();
+    reload();
   }
 
   return (

@@ -23,7 +23,7 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
     return () => window.removeEventListener("scroll", fn);
   }, []);
 
-  const solid = forceSolid || scrolled || open;
+  void scrolled; void forceSolid;
 
   return (
     <header

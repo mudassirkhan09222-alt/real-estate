@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * Database layer — dual mode:
  * • LOCAL / no DATABASE_URL  → better-sqlite3 (file-based, works offline)
@@ -38,8 +39,7 @@ function getSQLiteDB() {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const Database = require("better-sqlite3");
   const path = require("path") as typeof import("path");
-  const fs   = require("fs")   as typeof import("fs");
-  const dir  = path.join(process.cwd(), "data");
+  const fs   = require("fs")   as typeof import("fs");  const dir  = path.join(process.cwd(), "data");
   fs.mkdirSync(dir, { recursive: true });
   const db = new Database(path.join(dir, "warsi.db"));
   db.pragma("journal_mode = WAL");
@@ -103,7 +103,6 @@ function sqliteBootstrap(db: ReturnType<typeof getSQLiteDB>) {
 // ══════════════════════════════════════════════════════════════════════════════
 
 function pgSQL() {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { neon } = require("@neondatabase/serverless");
   return neon(process.env.DATABASE_URL!);
 }

@@ -3,7 +3,6 @@
 import { useMemo, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { AnimatedDecoLine } from "@/components/ui/AnimatedDecoLine";
 
 /* ─── Yield math ──────────────────────────────────── */
 const PRESETS = {

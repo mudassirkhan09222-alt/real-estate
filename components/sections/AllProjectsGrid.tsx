@@ -16,7 +16,9 @@ export function AllProjectsGrid({ initial }: { initial: PaginatedResult<Property
   const [loading, setLoading] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const searchRef   = useRef(search);
-  searchRef.current = search;
+
+  // Keep searchRef in sync via effect (not during render)
+  useEffect(() => { searchRef.current = search; }, [search]);
 
   const fetchPage = useCallback(async (p: number, append: boolean, q: string) => {
     setLoading(true);
@@ -35,8 +37,7 @@ export function AllProjectsGrid({ initial }: { initial: PaginatedResult<Property
   }, []);
 
   // Search refetch
-  useEffect(() => {
-    let active = true;
+  useEffect(() => {    let active = true;
     (async () => {
       setLoading(true);
       try {
@@ -51,7 +52,6 @@ export function AllProjectsGrid({ initial }: { initial: PaginatedResult<Property
       finally { if (active) setLoading(false); }
     })();
     return () => { active = false; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
 
   // Infinite scroll

@@ -6,20 +6,6 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
 import { ChevronDown } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 
-const BUDGETS = [
-  "PKR 50 Lakh – 1 Crore",
-  "PKR 1 Crore – 3 Crore",
-  "PKR 3 Crore – 5 Crore",
-  "PKR 5 Crore – 10 Crore",
-  "PKR 10 Crore+",
-];
-const GOALS = [
-  "Rental Income", "Sale / Purchase", "Property Transfer", "Lease / Rent", "Investment",
-];
-const CITIES = [
-  "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Hyderabad", "Quetta", "Peshawar",
-];
-
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -185,50 +171,4 @@ export function HeroSection() {
   );
 }
 
-/* Filter column */
-function FilterCol({
-  label,
-  defaultValue,
-  options,
-}: {
-  label: string;
-  defaultValue: string;
-  options: string[];
-}) {
-  return (
-    <div className="relative px-5 py-4">
-      <p
-        style={{
-          fontFamily: "'Montserrat', var(--font-sans), sans-serif",
-          fontSize: 9,
-          fontWeight: 600,
-          letterSpacing: "0.22em",
-          textTransform: "uppercase",
-          color: "rgba(255,255,255,0.45)",
-          marginBottom: 6,
-        }}
-      >
-        {label}
-      </p>
-      <div className="flex items-center justify-between gap-2">
-        <select
-          defaultValue={defaultValue}
-          className="w-full bg-transparent outline-none cursor-pointer appearance-none"
-          style={{
-            fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif",
-            fontWeight: 500,
-            fontSize: 14,
-            color: "#ffffff",
-          }}
-        >
-          {options.map((o) => (
-            <option key={o} value={o} style={{ background: "#1C1208", color: "#fff" }}>
-              {o}
-            </option>
-          ))}
-        </select>
-        <ChevronDown size={13} className="shrink-0 text-white/40" />
-      </div>
-    </div>
-  );
-}
+

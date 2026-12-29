@@ -5,7 +5,7 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { ArrowLeft, Bath, Bed, Maximize2, MapPin, TrendingUp, Calendar } from "lucide-react";
-import { dbGetProperty, dbGetImages, type PropertyRow, type ImageRow } from "@/lib/db";
+import { dbGetProperty, dbGetImages } from "@/lib/db";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PropertyGallery } from "@/components/sections/PropertyGallery";

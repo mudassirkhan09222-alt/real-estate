@@ -150,7 +150,7 @@ export function AccessProperty() {
                   lineHeight: 1.8,
                 }}
               >
-                Access verified premium properties across Karachi's top areas.
+                Access verified premium properties across Karachi&apos;s top areas.
                 Warsi Jee Construction Company combines transparent financial
                 projections, legal support, and secured transactions.
               </p>
