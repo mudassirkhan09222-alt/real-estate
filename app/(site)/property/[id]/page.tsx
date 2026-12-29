@@ -39,7 +39,7 @@ async function PropertyDetail({ params }: { params: Promise<{ id: string }> }) {
     id: String(row!.id), slug: String(row!.id), title: row!.title,
     summary: row!.description.slice(0,120), description: row!.description,
     price: row!.price, currency: "PKR",
-    region: "Metropolitan" as const, location: row!.location, type: "Apartment" as const,
+    region: "" as const, location: row!.location, type: "" as const,
     status: "available" as const,
     bedrooms: 0, bathrooms: 0, areaSqft: 0, yieldPercent: 0, featured: false,
     images: imgs.map(i => ({ id: String(i.id), url: i.file_path, blurDataURL: undefined as undefined, alt: row!.title, width: 800, height: 600 })),
@@ -57,16 +57,16 @@ async function PropertyDetail({ params }: { params: Promise<{ id: string }> }) {
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.24em]" style={{ color: "#C8A96E" }}>
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em]" style={{ color: "#7A6652" }}>
                 {property.type} · {property.location}
               </p>
-              <h1 className="mt-2 font-serif text-4xl text-[#1C1208] md:text-5xl">{property.title}</h1>
+              <h1 style={{ fontFamily: "var(--font-heading), 'Lora', Georgia, serif", fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3rem)", color: "#1C1208", marginTop: "0.5rem", lineHeight: 1.1 }}>{property.title}</h1>
               <p className="mt-2 inline-flex items-center gap-1.5 text-[#7A6652]">
                 <MapPin size={15} style={{ color: "#C8A96E" }} /> {property.location}
               </p>
             </div>
             <div className="text-right">
-              <p className="font-serif text-3xl text-[#1C1208]">{formatPrice(property.price, property.currency)}</p>
+              <p style={{ fontFamily: "var(--font-heading), 'Lora', Georgia, serif", fontWeight: 600, fontSize: "clamp(1.6rem, 3vw, 2.2rem)", color: "#1C1208" }}>{formatPrice(property.price, property.currency)}</p>
               <p className="mt-1 text-xs uppercase tracking-[0.18em] text-[#7A6652]">
                 {property.status === "available" ? "Available" : property.status === "sold" ? "Sold" : "Off market"}
               </p>
@@ -78,7 +78,7 @@ async function PropertyDetail({ params }: { params: Promise<{ id: string }> }) {
           <div>
             <PropertyGallery images={property.images} title={property.title} />
             <div className="mt-10">
-              <h2 className="font-serif text-2xl text-[#1C1208]">Description</h2>
+              <h2 style={{ fontFamily: "var(--font-heading), 'Lora', Georgia, serif", fontWeight: 600, fontSize: "1.4rem", color: "#1C1208" }}>Description</h2>
               <div className="mt-5 text-[15px] leading-relaxed text-[#3a2e25] [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:text-[#1C1208] [&_li]:my-1 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-5 [&_p]:my-3">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{property.description || "_No description yet._"}</ReactMarkdown>
               </div>
@@ -108,8 +108,17 @@ async function PropertyDetail({ params }: { params: Promise<{ id: string }> }) {
                   href="https://wa.me/923122249346"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white"
-                  style={{ background: "#25D366" }}
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold"
+                  style={{
+                    background:    "#ffffff",
+                    color:         "#1C1208",
+                    border:        "none",
+                    fontFamily:    "var(--font-montserrat), var(--font-sans), 'Montserrat', sans-serif",
+                    fontSize:      12,
+                    fontWeight:    700,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                  }}
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
@@ -119,7 +128,17 @@ async function PropertyDetail({ params }: { params: Promise<{ id: string }> }) {
                 </a>
                 <a
                   href="tel:+923122249346"
-                  className="inline-flex items-center justify-center rounded-full border border-[rgba(28,18,8,0.1)] px-5 py-3 text-sm text-[#1C1208] hover:bg-[#F2ECE1]"
+                  className="inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold"
+                  style={{
+                    background:    "#ffffff",
+                    color:         "#1C1208",
+                    border:        "none",
+                    fontFamily:    "var(--font-montserrat), var(--font-sans), 'Montserrat', sans-serif",
+                    fontSize:      12,
+                    fontWeight:    700,
+                    letterSpacing: "0.1em",
+                    textTransform: "uppercase",
+                  }}
                 >
                   📞 0312-2249346
                 </a>

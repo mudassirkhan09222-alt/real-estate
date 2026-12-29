@@ -5,7 +5,6 @@ import { AccessProperty } from "@/components/sections/AccessProperty";
 import { PropertyGrid } from "@/components/sections/PropertyGrid";
 import { InvestmentsProtected } from "@/components/sections/InvestmentsProtected";
 import { YieldForecast } from "@/components/sections/YieldForecast";
-import { YieldForecastBanner } from "@/components/sections/YieldForecastBanner";
 import { TermsConditions } from "@/components/sections/TermsConditions";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Footer } from "@/components/layout/Footer";
@@ -22,8 +21,8 @@ async function getInitialProperties(): Promise<PaginatedResult<Property>> {
           id: String(row.id), slug: String(row.id), title: row.title,
           summary: row.description.slice(0, 120), description: row.description,
           price: row.price, currency: "PKR",
-          region: "Metropolitan" as const, location: row.location,
-          type: "Apartment" as const,
+          region: "" as const, location: row.location,
+          type: "" as const,
           status: "available" as const,
           bedrooms: 0, bathrooms: 0, areaSqft: 0, yieldPercent: 0, featured: false,
           availability: row.availability ?? "available",
@@ -48,7 +47,6 @@ export default async function Home() {
       <PropertyGrid initial={initial} />
       <InvestmentsProtected />
       <YieldForecast />
-      <YieldForecastBanner />
       <TermsConditions />
       <ContactForm />
       <Footer />

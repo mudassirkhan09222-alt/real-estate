@@ -18,8 +18,8 @@ export async function GET(req: NextRequest) {
     return {
       id: String(row.id), slug: String(row.id), title: row.title,
       summary: row.description.slice(0, 120), description: row.description,
-      price: row.price, currency: "PKR", region: "Metropolitan", location: row.location,
-      type: "Apartment", status: "available", bedrooms: 0, bathrooms: 0, areaSqft: 0,
+      price: row.price, currency: "PKR", region: "", location: row.location,
+      type: "", status: "available", bedrooms: 0, bathrooms: 0, areaSqft: 0,
       yieldPercent: 0, featured: false, availability: row.availability ?? "available",
       images: imgs.map(i => ({ id: String(i.id), url: i.file_path, alt: row.title, width: 800, height: 600 })),
       createdAt: row.created_at, updatedAt: row.updated_at,

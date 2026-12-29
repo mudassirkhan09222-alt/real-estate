@@ -1,30 +1,33 @@
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { Inter, Lora, Montserrat } from "next/font/google";
 import "../globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-inter",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-cormorant",
+const lora = Lora({
+  variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-/**
- * Layout for all public-facing pages (home, property detail).
- * Applies the luxury cream/brown theme + Playfair Display serif.
- * Isolated from the Payload admin panel.
- */
+// Montserrat loaded for the Hero section — geometric, clean, architectural
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+});
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className={`${dmSans.variable} ${playfair.variable} min-h-screen flex flex-col bg-[#FAF6EF] text-[#1C1208] antialiased`}
+      className={`${inter.variable} ${lora.variable} ${montserrat.variable} min-h-screen flex flex-col bg-[#FAF6EF] text-[#1C1208] antialiased`}
     >
       {children}
     </div>

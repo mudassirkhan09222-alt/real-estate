@@ -1,10 +1,6 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
 
-/**
- * Editorial section heading: eyebrow label, serif title, optional subtitle.
- * Server-compatible (no client directives).
- */
 export function SectionHeading({
   eyebrow,
   title,
@@ -21,30 +17,55 @@ export function SectionHeading({
   return (
     <div
       className={clsx(
-        "max-w-2xl",
+        "max-w-3xl",
         align === "center" && "mx-auto text-center",
         className,
       )}
     >
+      {/* Eyebrow — now the BIG Lora heading */}
       {eyebrow ? (
-        <div
-          className={clsx(
-            "flex items-center gap-3 mb-5",
-            align === "center" && "justify-center",
-          )}
+        <h2
+          style={{
+            fontFamily:    "var(--font-heading), 'Lora', Georgia, serif",
+            fontWeight:    700,
+            fontSize:      "clamp(2.4rem, 5vw, 4rem)",
+            color:         "#1C1208",
+            lineHeight:    1.08,
+            letterSpacing: "-0.01em",
+            margin:        "0 0 0.6rem",
+          }}
         >
-          <span className="h-px w-8 bg-gold-500" />
-          <span className="text-[11px] font-medium uppercase tracking-[0.32em] text-gold-600">
-            {eyebrow}
-          </span>
-          <span className="h-px w-8 bg-gold-500" />
-        </div>
+          {eyebrow}
+        </h2>
       ) : null}
-      <h2 className="font-serif text-[2rem] leading-[1.08] text-espresso-900 sm:text-4xl md:text-[2.75rem]">
+
+      {/* Title — now the smaller sub-heading */}
+      <p
+        style={{
+          fontFamily:    "var(--font-sans), 'Inter', sans-serif",
+          fontWeight:    500,
+          fontSize:      "clamp(1.15rem, 2vw, 1.4rem)",
+          color:         "#7A6652",
+          lineHeight:    1.6,
+          margin:        0,
+        }}
+      >
         {title}
-      </h2>
+      </p>
+
+      {/* Optional extra subtitle */}
       {subtitle ? (
-        <p className="mt-5 text-[15px] leading-relaxed text-muted">{subtitle}</p>
+        <p
+          style={{
+            fontFamily: "var(--font-sans), 'Inter', sans-serif",
+            fontSize:   "0.9rem",
+            color:      "#7A6652",
+            marginTop:  "0.4rem",
+            lineHeight: 1.6,
+          }}
+        >
+          {subtitle}
+        </p>
       ) : null}
     </div>
   );

@@ -16,24 +16,16 @@ const BUDGETS = [
 const GOALS = [
   "Rental Income", "Sale / Purchase", "Property Transfer", "Lease / Rent", "Investment",
 ];
-const COUNTRIES = [
+const CITIES = [
   "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Hyderabad", "Quetta", "Peshawar",
 ];
 
-/**
- * Hero section — exact replica of video frame 2:
- * - Full-viewport Dubai skyline photo (Unsplash aerial night shot)
- * - Centered giant Cormorant Garamond serif: INVEST / INTERNATIONALLY / TODAY
- * - Dark semi-transparent glassmorphism filter bar: Country | Budget | Investment Goal
- * - Cream oval "Explore Properties" button
- * - Parallax on scroll
- */
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "25%"]);
-  const contentY = useTransform(scrollYProgress, [0, 0.8], [0, reduce ? 0 : -50]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
+  const contentY = useTransform(scrollYProgress, [0, 0.8], [0, reduce ? 0 : -40]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   const onExplore = () => {
@@ -43,100 +35,157 @@ export function HeroSection() {
   return (
     <section
       ref={ref}
-      className="relative h-screen min-h-[600px] overflow-hidden"
-      aria-label="Hero — Warsi Jee Construction Company"
+      className="relative h-screen min-h-[620px] overflow-hidden"
+      aria-label="Warsi Jee Construction Company — Hero"
     >
-      {/* ── Dubai skyline background ── */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 scale-[1.12]">
+      {/* Background image — modern architectural building */}
+      <motion.div style={{ y: bgY }} className="absolute inset-0 scale-[1.08]">
         <Image
-          src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2070&q=90"
-          alt="Dubai skyline at dusk"
+          src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=2400&q=90"
+          alt="Modern luxury villa with pool — Warsi Jee Construction"
           fill
           className="object-cover object-center"
-          preload
           sizes="100vw"
+          priority
         />
-        {/* Dark overlay — matches video's moody blue-brown tint */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/60" />
+        {/* Gradient scrim — clean dark overlay for text legibility */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/80" />
       </motion.div>
 
-      {/* ── Navbar lives inside hero ── */}
+      {/* Navbar */}
       <Navbar />
 
-      {/* ── Main content ── */}
+      {/* Main content */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 flex h-full flex-col items-center justify-center px-4 pb-28 pt-40 text-center"
+        className="relative z-10 flex h-full flex-col items-center justify-center px-6 pb-24 pt-36 text-center"
       >
-        {/* Giant heading */}
-        <div className="select-none">
-          {["WARSI JEE", "CONSTRUCTION", "COMPANY"].map((word, i) => (
-            <motion.div
-              key={word}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 + i * 0.15, ease: "easeOut" }}
-              className="block leading-none text-white"
-              style={{
-                fontFamily: "var(--font-cormorant)",
-                fontWeight: 400,
-                fontStyle: i === 1 ? "italic" : "normal",
-                fontSize: "clamp(3.5rem, 11vw, 9rem)",
-                letterSpacing: "0.01em",
-              }}
-            >
-              {word}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Filter bar */}
+        {/* Tagline with gold lines on both sides */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.75 }}
-          className="mt-10 w-full max-w-2xl overflow-hidden rounded-xl"
-          style={{ background: "rgba(28,18,8,0.72)", backdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.08)" }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center justify-center gap-3 w-full max-w-2xl mb-6"
         >
-          <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-            <FilterCol label="CITY" defaultValue="Karachi" options={COUNTRIES} />
-            <FilterCol label="BUDGET" defaultValue="PKR 1 Crore – 3 Crore" options={BUDGETS} />
-            <FilterCol label="INVESTMENT GOAL" defaultValue="Rental Income" options={GOALS} />
-          </div>
+          <span style={{ flex: 1, height: 1, background: "#C8A96E", opacity: 0.8 }} />
+          <span
+            style={{
+              fontFamily:    "var(--font-sans), 'Inter', sans-serif",
+              fontWeight:    700,
+              fontSize:      "clamp(0.55rem, 1vw, 0.7rem)",
+              letterSpacing: "0.3em",
+              textTransform: "uppercase",
+              color:         "#C8A96E",
+              whiteSpace:    "nowrap",
+            }}
+          >
+            Building the Future with Excellence
+          </span>
+          <span style={{ flex: 1, height: 1, background: "#C8A96E", opacity: 0.8 }} />
         </motion.div>
+
+        {/* Company name — 2 lines */}
+        <motion.h1
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            fontFamily:    "var(--font-heading), 'Lora', Georgia, serif",
+            fontWeight:    700,
+            fontSize:      "clamp(2.4rem, 7vw, 6rem)",
+            letterSpacing: "-0.01em",
+            lineHeight:    1.08,
+            color:         "#ffffff",
+            margin:        0,
+          }}
+        >
+          Warsi Jee<br />Construction Company
+        </motion.h1>
+
+        {/* Gold divider line */}
+        <motion.span
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.7, delay: 0.42 }}
+          style={{
+            display:         "block",
+            width:           "5rem",
+            height:          "1px",
+            background:      "#C8A96E",
+            opacity:         0.8,
+            marginTop:       "1.4rem",
+            transformOrigin: "center",
+          }}
+        />
+
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            fontFamily: "var(--font-sans), 'Inter', sans-serif",
+            fontWeight: 400,
+            fontSize:   "clamp(0.9rem, 1.5vw, 1.05rem)",
+            lineHeight: 1.8,
+            color:      "rgba(255,255,255,0.75)",
+            marginTop:  "1.4rem",
+            maxWidth:   "38ch",
+          }}
+        >
+          We turn your vision into reality through innovative design,
+          quality construction, and trusted expertise.
+        </motion.p>
 
         {/* CTA button */}
         <motion.button
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1 }}
+          transition={{ duration: 0.7, delay: 0.66, ease: [0.22, 1, 0.36, 1] }}
           onClick={onExplore}
-          className="pill-btn-cream mt-7"
-          style={{ paddingInline: "52px", paddingBlock: "14px" }}
+          style={{
+            marginTop:     "2rem",
+            background:    "#C8A96E",
+            color:         "#1C1208",
+            border:        "none",
+            borderRadius:  "999px",
+            padding:       "15px 56px",
+            fontFamily:    "var(--font-sans), 'Inter', sans-serif",
+            fontWeight:    700,
+            fontSize:      "0.75rem",
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            cursor:        "pointer",
+            transition:    "opacity 0.2s, transform 0.2s",
+            boxShadow:     "0 4px 24px rgba(200,169,110,0.4)",
+            flexShrink:    0,
+          }}
+          onMouseEnter={e => { e.currentTarget.style.opacity = "0.88"; e.currentTarget.style.transform = "translateY(-2px)"; }}
+          onMouseLeave={e => { e.currentTarget.style.opacity = "1";    e.currentTarget.style.transform = "translateY(0)"; }}
         >
-          Explore Properties
+          Explore Our Projects
         </motion.button>
       </motion.div>
 
-      {/* ── Scroll cue ── */}
+      {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
+        transition={{ delay: 1.4 }}
         className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
         >
-          <ChevronDown size={22} className="text-white/50" />
+          <ChevronDown size={20} className="text-white/40" />
         </motion.div>
       </motion.div>
     </section>
   );
 }
 
-/* ─────────────────────────────────────────── */
+/* Filter column */
 function FilterCol({
   label,
   defaultValue,
@@ -148,20 +197,37 @@ function FilterCol({
 }) {
   return (
     <div className="relative px-5 py-4">
-      <p className="text-[10px] font-medium tracking-[0.2em] text-white/50">{label}</p>
-      <div className="mt-1 flex items-center justify-between gap-2">
+      <p
+        style={{
+          fontFamily: "'Montserrat', var(--font-sans), sans-serif",
+          fontSize: 9,
+          fontWeight: 600,
+          letterSpacing: "0.22em",
+          textTransform: "uppercase",
+          color: "rgba(255,255,255,0.45)",
+          marginBottom: 6,
+        }}
+      >
+        {label}
+      </p>
+      <div className="flex items-center justify-between gap-2">
         <select
           defaultValue={defaultValue}
-          className="w-full bg-transparent text-[15px] font-light text-white outline-none cursor-pointer appearance-none"
-          style={{ fontFamily: "var(--font-cormorant)" }}
+          className="w-full bg-transparent outline-none cursor-pointer appearance-none"
+          style={{
+            fontFamily: "var(--font-montserrat), 'Montserrat', sans-serif",
+            fontWeight: 500,
+            fontSize: 14,
+            color: "#ffffff",
+          }}
         >
           {options.map((o) => (
-            <option key={o} value={o} className="bg-[#1C1208] text-white">
+            <option key={o} value={o} style={{ background: "#1C1208", color: "#fff" }}>
               {o}
             </option>
           ))}
         </select>
-        <ChevronDown size={14} className="shrink-0 text-white/50" />
+        <ChevronDown size={13} className="shrink-0 text-white/40" />
       </div>
     </div>
   );

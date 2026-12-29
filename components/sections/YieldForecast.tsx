@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { AnimatedDecoLine } from "@/components/ui/AnimatedDecoLine";
 
 /* ─── Yield math ──────────────────────────────────── */
 const PRESETS = {
@@ -15,15 +16,29 @@ const LOCATIONS = ["Karachi", "Lahore", "Islamabad", "Rawalpindi", "Hyderabad", 
 
 function calcResults(amount: number, strategy: Strategy, years: number) {
   const { yieldPct, capGrowth } = PRESETS[strategy];
-  const income = amount * yieldPct * years;
+
+  // Compound rental income: each year yields on the grown property value
+  let income = 0;
+  for (let i = 1; i <= years; i++) {
+    income += amount * Math.pow(1 + capGrowth, i - 1) * yieldPct;
+  }
+
   const finalValue = amount * Math.pow(1 + capGrowth, years);
-  const profit = finalValue - amount + income;
-  const roi = (profit / amount) * 100;
-  const points = Array.from({ length: years + 1 }, (_, i) => ({
-    year: i,
-    value: amount * Math.pow(1 + capGrowth, i) + amount * yieldPct * i,
-  }));
-  return { income, profit, roi, points };
+  const capitalGain = finalValue - amount;
+  const totalReturn = capitalGain + income;
+  const roi = (totalReturn / amount) * 100;
+
+  // Chart: cumulative value at each year (capital value + accumulated rental income)
+  const points = Array.from({ length: years + 1 }, (_, i) => {
+    const capValue = amount * Math.pow(1 + capGrowth, i);
+    let accIncome = 0;
+    for (let j = 1; j <= i; j++) {
+      accIncome += amount * Math.pow(1 + capGrowth, j - 1) * yieldPct;
+    }
+    return { year: i, value: capValue + accIncome };
+  });
+
+  return { income, totalReturn, roi, points };
 }
 
 /* ─── Number formatter ────────────────────────────── */
@@ -110,7 +125,7 @@ export function YieldForecast() {
   const [amount, setAmount] = useState(10_000_000); // 1 Crore PKR
   const [years, setYears] = useState(5);
 
-  const { income, profit, roi, points } = useMemo(
+  const { income, totalReturn, roi, points } = useMemo(
     () => calcResults(amount, strategy, years),
     [amount, strategy, years]
   );
@@ -125,39 +140,54 @@ export function YieldForecast() {
           className="relative flex flex-col items-center justify-center px-10 py-20 text-center"
           style={{ backgroundColor: "#FAF6EF", minHeight: 480 }}
         >
-          {/* Vertical deco line top */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0">
-            <div style={{ width: 1, height: 56, background: "#1C1208", opacity: 0.3 }} />
-            <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#1C1208", opacity: 0.5 }} />
+          {/* Top: vertical line comes DOWN, then dot */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <motion.div
+              initial={{ height: 0 }}
+              whileInView={{ height: 56 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+              style={{ width: 1, background: "#1C1208", opacity: 0.25 }}
+            />
+            <motion.div
+              initial={{ scale: 0, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 0.45 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 0.75 }}
+              style={{ width: 7, height: 7, borderRadius: "50%", background: "#1C1208" }}
+            />
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 36 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: "easeOut" }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* ES monogram */}
+            {/* Section eyebrow */}
             <p
-              className="text-[#1C1208] opacity-60"
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontWeight: 400,
-                fontSize: "clamp(1rem, 2.5vw, 1.6rem)",
-                letterSpacing: "0.3em",
+                fontFamily: "var(--font-sans)",
+                fontWeight: 700,
+                fontSize: "clamp(0.65rem, 1.5vw, 0.75rem)",
+                letterSpacing: "0.28em",
+                textTransform: "uppercase",
+                color: "rgba(28,18,8,0.4)",
+                marginBottom: "0.5rem",
               }}
             >
-              ES
+              Investment Tool
             </p>
 
-            {/* Script "Yield" */}
+            {/* Heading */}
             <p
-              className="leading-none text-[#1C1208] mt-1"
+              className="leading-none text-[#1C1208]"
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontStyle: "italic",
-                fontWeight: 400,
-                fontSize: "clamp(3rem, 7vw, 5.5rem)",
+                fontFamily: "var(--font-heading)",
+                fontWeight: 800,
+                fontSize: "clamp(2.4rem, 6vw, 4.5rem)",
+                letterSpacing: "-0.01em",
+                lineHeight: 1.05,
               }}
             >
               Yield
@@ -165,13 +195,13 @@ export function YieldForecast() {
 
             {/* FORECAST */}
             <p
-              className="leading-none text-[#1C1208] -mt-2"
+              className="leading-none text-[#1C1208]"
               style={{
-                fontFamily: "var(--font-cormorant)",
-                fontWeight: 700,
-                fontSize: "clamp(3rem, 7vw, 5.5rem)",
-                letterSpacing: "0.02em",
-                textTransform: "uppercase",
+                fontFamily: "var(--font-heading)",
+                fontWeight: 800,
+                fontSize: "clamp(2.4rem, 6vw, 4.5rem)",
+                letterSpacing: "-0.01em",
+                lineHeight: 1.05,
               }}
             >
               FORECAST
@@ -181,33 +211,37 @@ export function YieldForecast() {
             <p
               className="mt-6 max-w-xs mx-auto text-center"
               style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "10px",
-                fontWeight: 500,
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
+                fontFamily: "var(--font-sans)",
+                fontSize: "13px",
+                fontWeight: 400,
                 color: "rgba(28,18,8,0.55)",
                 lineHeight: 1.7,
               }}
             >
-              ESTIMATE RENTAL INCOME, CAPITAL GROWTH, AND TOTAL
-              RETURN WITH CLEAR PROJECTIONS BUILT FOR GLOBAL
-              PROPERTY INVESTORS.
+              Estimate rental income, capital growth, and total return with projections built for Karachi property investors.
             </p>
 
-            {/* Calculate button */}
-            <div className="mt-8 flex justify-center">
-              <button className="pill-btn-dark" style={{ paddingInline: "44px", paddingBlock: "12px" }}>
-                Calculate
-              </button>
-            </div>
+
           </motion.div>
 
-          {/* Vertical deco line bottom */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center gap-0">
-            <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#1C1208", opacity: 0.5 }} />
-            <div style={{ width: 1, height: 56, background: "#1C1208", opacity: 0.3 }} />
+          {/* Bottom: dot first, then vertical line goes DOWN */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
+            <motion.div
+              initial={{ scale: 0, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 0.45 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3, delay: 0.2 }}
+              style={{ width: 7, height: 7, borderRadius: "50%", background: "#1C1208" }}
+            />
+            <motion.div
+              initial={{ height: 0 }}
+              whileInView={{ height: 56 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.45, ease: "easeOut" }}
+              style={{ width: 1, background: "#1C1208", opacity: 0.25 }}
+            />
           </div>
+
         </div>
 
         {/* ─── RIGHT: dark panel ─── */}
@@ -284,7 +318,7 @@ export function YieldForecast() {
                 <input
                   type="number"
                   value={amount}
-                  onChange={(e) => setAmount(Math.max(10000, Number(e.target.value) || 0))}
+                  onChange={(e) => setAmount(Math.max(100_000, Number(e.target.value) || 0))}
                   className="w-full bg-transparent text-sm outline-none"
                   style={{ color: "#FAF6EF", fontFamily: "var(--font-inter)", fontSize: 13 }}
                   min={100000}
@@ -323,7 +357,7 @@ export function YieldForecast() {
           {/* Chart */}
           <div>
             <p style={{ fontSize: 10, fontWeight: 500, letterSpacing: "0.2em", color: "rgba(250,246,239,0.45)", textTransform: "uppercase", marginBottom: 8 }}>
-              INVESTMENT AMOUNT
+              PROJECTED VALUE
             </p>
             <div
               className="rounded-xl p-3"
@@ -336,9 +370,9 @@ export function YieldForecast() {
           {/* Stats row — ROI / Income / Profit */}
           <div className="grid grid-cols-3 gap-3">
             {[
-              { label: "ROI", value: `${roi.toFixed(1)}%`, icon: "📊" },
-              { label: "INCOME (PKR)", value: fmt(income), icon: "💰" },
-              { label: "PROFIT (PKR)", value: fmt(profit), icon: "💼" },
+              { label: "ROI",              value: `${roi.toFixed(1)}%`,    icon: "📊" },
+              { label: "RENTAL INCOME",     value: fmt(income),             icon: "💰" },
+              { label: "TOTAL RETURN",      value: fmt(totalReturn),        icon: "💼" },
             ].map((s) => (
               <div
                 key={s.label}
@@ -350,8 +384,8 @@ export function YieldForecast() {
                   {s.label}
                 </span>
                 <span
-                  className="text-[#FAF6EF] font-light"
-                  style={{ fontFamily: "var(--font-cormorant)", fontSize: "clamp(1.3rem,2.5vw,1.8rem)", letterSpacing: "0.02em" }}
+                  className="text-[#FAF6EF] font-bold"
+                  style={{ fontFamily: "var(--font-sans)", fontSize: "clamp(1.2rem,2.5vw,1.7rem)", letterSpacing: "-0.01em" }}
                 >
                   {s.value}
                 </span>

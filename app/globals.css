@@ -11,9 +11,13 @@
    ============================================================ */
 
 @theme {
-  /* Fonts */
-  --font-sans:    var(--font-inter), "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif:   var(--font-cormorant), "Playfair Display", ui-serif, Georgia, serif;
+  /* Fonts — var(--font-sans) and var(--font-heading) are injected by next/font */
+  --font-sans:        "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading:     "Lora", Georgia, ui-serif, serif;
+  --font-montserrat:  "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  /* Legacy aliases so existing components using these names still work */
+  --font-inter:       "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-cormorant:   "Lora", Georgia, ui-serif, serif;
 
   /* Brand palette */
   --color-cream:  #FAF6EF;
@@ -37,9 +41,14 @@
   body {
     background-color: #FAF6EF;
     color: #1C1208;
-    font-family: var(--font-sans);
+    font-family: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading), "Lora", Georgia, ui-serif, serif;
+    font-weight: 600;
   }
 
   ::selection {
@@ -96,9 +105,9 @@
   border: 1px solid #1C1208;
   border-radius: 999px;
   padding: 3px 14px;
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #1C1208;
@@ -110,21 +119,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #1C1208;
-  color: #FAF6EF;
+  background: #ffffff;
+  color: #1C1208;
   border-radius: 999px;
   padding: 12px 40px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-family: var(--font-montserrat), var(--font-sans), "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s;
   border: none;
   text-decoration: none;
 }
 .pill-btn-dark:hover {
-  background: #2C1A0E;
+  background: #f0f0f0;
   transform: translateY(-1px);
 }
 
@@ -133,21 +143,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #FAF6EF;
+  background: #ffffff;
   color: #1C1208;
   border-radius: 999px;
   padding: 14px 44px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-family: var(--font-montserrat), var(--font-sans), "Montserrat", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s, transform 0.2s;
+  transition: background 0.2s, transform 0.2s;
   border: none;
   text-decoration: none;
 }
 .pill-btn-cream:hover {
-  background: #EDE6DA;
+  background: #f0f0f0;
   transform: translateY(-1px);
 }
 

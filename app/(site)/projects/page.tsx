@@ -16,8 +16,8 @@ async function getInitial() {
           id: String(row.id), slug: String(row.id), title: row.title,
           summary: row.description.slice(0, 120), description: row.description,
           price: row.price, currency: "PKR",
-          region: "Metropolitan" as const, location: row.location,
-          type: "Apartment" as const, status: "available" as const,
+          region: "" as const, location: row.location,
+          type: "" as const, status: "available" as const,
           bedrooms: 0, bathrooms: 0, areaSqft: 0, yieldPercent: 0, featured: false,
           availability: row.availability ?? "available",
           images: imgs.map(i => ({ id: String(i.id), url: i.file_path, blurDataURL: undefined, alt: row.title, width: 800, height: 600 })),
@@ -39,7 +39,7 @@ export default async function ProjectsPage() {
       <main className="min-h-screen pt-24 pb-20" style={{ background: "#FAF6EF" }}>
         <div className="estatio-container">
           <div className="mb-10">
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: 11, fontWeight: 700, letterSpacing: "0.24em", textTransform: "uppercase", color: "#C8A96E", marginBottom: 8 }}>Our Portfolio</p>
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: 11, fontWeight: 700, letterSpacing: "0.24em", textTransform: "uppercase", color: "#7A6652", marginBottom: 8 }}>Our Portfolio</p>
             <h1 style={{ fontFamily: "var(--font-cormorant)", fontSize: "clamp(2.2rem,5vw,3.5rem)", fontWeight: 700, color: "#1C1208", margin: 0, lineHeight: 1.1 }}>All Projects</h1>
             <p style={{ fontFamily: "var(--font-inter)", fontSize: 14, color: "#7A6652", marginTop: 8 }}>Browse every listing — click any card to view full details.</p>
           </div>

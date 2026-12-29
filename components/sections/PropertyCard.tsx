@@ -5,87 +5,169 @@ import { formatCompactPrice, formatNumber } from "@/lib/format";
 import type { Property } from "@/lib/types";
 
 export function PropertyCard({ property }: { property: Property }) {
-  const cover = property.images[0];
-  const isSoldOut  = (property as Property & { availability?: string }).availability === "sold_out";
-  const unavailable = property.status !== "available";
+  const cover       = property.images[0];
+  const isSoldOut   = (property as Property & { availability?: string }).availability === "sold_out";
 
   return (
     <Link href={`/property/${property.id}`} className="group block focus-visible:outline-none">
-      <article className="group/card relative overflow-hidden rounded-2xl bg-cream-50 ring-1 ring-espresso-900/5 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-luxe focus-within:-translate-y-1.5 focus-within:shadow-luxe">
-
-        {/* ── Image ── */}
-        <div className="relative aspect-[4/3] overflow-hidden bg-cream-200">
+      <article
+        className="relative overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lg"
+        style={{
+          borderRadius: "16px",
+          border:       "1px solid rgba(28,18,8,0.1)",
+          background:   "#FAF6EF",
+        }}
+      >
+        {/* Image */}
+        <div className="relative overflow-hidden" style={{ aspectRatio: "4/3", background: "#F2ECE1" }}>
           {cover ? (
             <OptimizedImage
               src={cover.url}
               alt={cover.alt || property.title}
               fill
               blurDataURL={cover.blurDataURL}
-              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           ) : null}
 
-          {/* Dim overlay for sold-out */}
-          {isSoldOut ? <div className="absolute inset-0 bg-espresso-950/50" /> : null}
-          {unavailable && !isSoldOut ? <div className="absolute inset-0 bg-espresso-950/35" /> : null}
+          {/* Sold-out dim */}
+          {isSoldOut && <div className="absolute inset-0 bg-black/40" />}
 
-          {/* Top-left badges */}
+          {/* Status badge — white pill like navbar CONTACT US */}
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-            {property.featured && !isSoldOut ? (
-              <span className="rounded-full bg-espresso-900/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cream-50 backdrop-blur-sm">
-                Featured
-              </span>
-            ) : null}
             {isSoldOut ? (
-              <span className="rounded-full bg-red-600/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+              <span
+                style={{
+                  background:    "#dc2626",
+                  color:         "#ffffff",
+                  borderRadius:  "999px",
+                  padding:       "4px 12px",
+                  fontFamily:    "var(--font-montserrat), 'Montserrat', sans-serif",
+                  fontSize:      10,
+                  fontWeight:    700,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                }}
+              >
                 Sold Out
               </span>
             ) : (
-              <span className="rounded-full bg-emerald-600/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-sm">
+              <span
+                style={{
+                  background:    "#16a34a",
+                  color:         "#ffffff",
+                  borderRadius:  "999px",
+                  padding:       "4px 12px",
+                  fontFamily:    "var(--font-montserrat), 'Montserrat', sans-serif",
+                  fontSize:      10,
+                  fontWeight:    700,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                }}
+              >
                 Available
               </span>
             )}
           </div>
         </div>
 
-        {/* ── Content ── */}
+        {/* Content */}
         <div className="p-5">
-          {/* Region + type row */}
+          {/* Region + type */}
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-600">
+            <span
+              style={{
+                fontFamily:    "var(--font-sans), 'Inter', sans-serif",
+                fontSize:      10,
+                fontWeight:    700,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                color:         "#7A6652",
+              }}
+            >
               {property.region}
             </span>
-            <span className="text-[11px] text-muted">{property.type}</span>
+            <span
+              style={{
+                fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                fontSize:   11,
+                color:      "#7A6652",
+              }}
+            >
+              {property.type}
+            </span>
           </div>
 
-          {/* Title */}
-          <h3 className="mt-2.5 font-serif text-xl leading-snug text-espresso-900 transition-colors group-hover/card:text-gold-600">
+          {/* Title — Lora */}
+          <h3
+            style={{
+              fontFamily:    "var(--font-heading), 'Lora', Georgia, serif",
+              fontWeight:    600,
+              fontSize:      "1.15rem",
+              color:         "#1C1208",
+              lineHeight:    1.25,
+              marginTop:     "0.5rem",
+              marginBottom:  "0.2rem",
+            }}
+          >
             {property.title}
           </h3>
-          <p className="mt-1 text-sm text-muted">{property.location}</p>
 
-          {/* Price — prominent, bold */}
-          <p className="mt-3 text-[1.35rem] font-bold leading-tight text-espresso-900">
-            <span className="text-gold-600">
-              {property.price > 0
-                ? formatCompactPrice(property.price, property.currency)
-                : `${property.currency} —`}
-            </span>
+          {/* Location */}
+          <p
+            style={{
+              fontFamily: "var(--font-sans), 'Inter', sans-serif",
+              fontSize:   13,
+              color:      "#7A6652",
+            }}
+          >
+            {property.location}
           </p>
 
-          {/* Specs row */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-espresso-700">
-            <span className="inline-flex items-center gap-1.5">
-              <Bed size={14} className="text-gold-600" /> {property.bedrooms} bed
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Bath size={14} className="text-gold-600" /> {property.bathrooms} bath
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Maximize2 size={14} className="text-gold-600" /> {formatNumber(property.areaSqft)} ft²
-            </span>
-          </div>
+          {/* Price — Lora */}
+          <p
+            style={{
+              fontFamily:   "var(--font-heading), 'Lora', Georgia, serif",
+              fontWeight:   700,
+              fontSize:     "1.3rem",
+              color:        "#1C1208",
+              marginTop:    "0.75rem",
+              lineHeight:   1,
+            }}
+          >
+            {property.price > 0
+              ? formatCompactPrice(property.price, property.currency)
+              : `${property.currency} —`}
+          </p>
+
+          {/* Specs */}
+          {(property.bedrooms > 0 || property.bathrooms > 0 || property.areaSqft > 0) && (
+            <div
+              className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1"
+              style={{
+                fontFamily: "var(--font-sans), 'Inter', sans-serif",
+                fontSize:   12,
+                color:      "#7A6652",
+              }}
+            >
+              {property.bedrooms > 0 && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Bed size={13} /> {property.bedrooms} bed
+                </span>
+              )}
+              {property.bathrooms > 0 && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Bath size={13} /> {property.bathrooms} bath
+                </span>
+              )}
+              {property.areaSqft > 0 && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Maximize2 size={13} /> {formatNumber(property.areaSqft)} ft²
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </article>
     </Link>
