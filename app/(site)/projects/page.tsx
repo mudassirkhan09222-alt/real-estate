@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { AllProjectsGrid } from "@/components/sections/AllProjectsGrid";
 import { dbGetProperties, dbGetImages } from "@/lib/db";
-import type { Property } from "@/lib/types";
+import type { Property, Region, PropertyType } from "@/lib/types";
 
 async function getInitial() {
   try {
@@ -16,8 +16,8 @@ async function getInitial() {
           id: String(row.id), slug: String(row.id), title: row.title,
           summary: row.description.slice(0, 120), description: row.description,
           price: row.price, currency: "PKR",
-          region: "" as const, location: row.location,
-          type: "" as const, status: "available" as const,
+          region: "" as Region, location: row.location,
+          type: "" as PropertyType, status: "available" as const,
           bedrooms: 0, bathrooms: 0, areaSqft: 0, yieldPercent: 0, featured: false,
           availability: row.availability ?? "available",
           images: imgs.map(i => ({ id: String(i.id), url: i.file_path, blurDataURL: undefined, alt: row.title, width: 800, height: 600 })),
