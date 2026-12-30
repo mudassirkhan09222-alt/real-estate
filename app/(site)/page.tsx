@@ -9,7 +9,7 @@ import { TermsConditions } from "@/components/sections/TermsConditions";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { Footer } from "@/components/layout/Footer";
 import { dbGetProperties, dbGetImages } from "@/lib/db";
-import type { PaginatedResult, Property } from "@/lib/types";
+import type { PaginatedResult, Property, Region, PropertyType } from "@/lib/types";
 
 async function getInitialProperties(): Promise<PaginatedResult<Property>> {
   try {
