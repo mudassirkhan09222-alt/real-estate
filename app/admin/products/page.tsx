@@ -35,6 +35,25 @@ function Table() {
   const [total, setTotal]     = useState(0);
   const [loading, setLoading] = useState(true);
 
+  // Fetch inside effect with cancellation flag — avoids setState-in-effect lint error
+  useEffect(() => {
+    let active = true;
+    const q = new URLSearchParams({ page: String(page), pageSize: String(PAGE) });
+    if (status !== "all") q.set("status", status);
+    if (search) q.set("search", search);
+    fetch(`/api/admin/properties?${q}`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => {
+        if (!active) return;
+        setItems(d.items ?? []);
+        setTotal(d.total ?? 0);
+        setLoading(false);
+      })
+      .catch(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [page, status, search]);
+
+  // Used by del() after a mutation
   const load = useCallback(async () => {
     setLoading(true);
     const q = new URLSearchParams({ page: String(page), pageSize: String(PAGE) });
@@ -43,8 +62,6 @@ function Table() {
     const d = await fetch(`/api/admin/properties?${q}`, { cache: "no-store" }).then(r => r.json());
     setItems(d.items ?? []); setTotal(d.total ?? 0); setLoading(false);
   }, [page, status, search]);
-
-  useEffect(() => { load(); }, [load]);
 
   async function del(id: number, title: string) {
     if (!confirm(`Delete "${title}"?`)) return;

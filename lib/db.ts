@@ -36,7 +36,6 @@ function getSQLiteDB() {
   if (process.env.VERCEL) {
     throw new Error("SQLite is not supported on Vercel. Set DATABASE_URL to a Neon PostgreSQL connection string.");
   }
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const Database = require("better-sqlite3");
   const path = require("path") as typeof import("path");
   const fs   = require("fs")   as typeof import("fs");  const dir  = path.join(process.cwd(), "data");
